@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Muse Talk">
+<meta name="theme-color" content="#ffffff">
+<title>Muse Talk</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- LOGIN -->
+  <section id="login" class="screen hidden">
+    <div class="login-box">
+      <img src="icon-192.png" class="logo" alt="">
+      <h1>Muse Talk</h1>
+      <p class="muted">Masuk pakai Kode Pasang dari pemilik server.</p>
+      <label>Kode Pasang</label>
+      <textarea id="inKode" rows="3" placeholder="MT1-..."></textarea>
+      <button id="btnKode" class="primary">Masuk</button>
+      <details>
+        <summary>Masuk manual (alamat server + kunci + token)</summary>
+        <label>Alamat server</label>
+        <input id="inUrl" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off" autocapitalize="off">
+        <label>Kunci publik (anon / publishable)</label>
+        <input id="inKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <label>Token</label>
+        <input id="inTok" type="password" autocomplete="off">
+        <button id="btnManual">Masuk manual</button>
+      </details>
+      <p id="loginErr" class="err"></p>
+      <p class="muted small">Data masuk cuma disimpan di HP ini.</p>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <section id="main" class="screen hidden">
+    <header class="top"><h2 id="topTitle">Chat</h2><span id="me" class="muted small"></span></header>
+    <div id="tabChat" class="tab"></div>
+    <div id="tabJadwal" class="tab hidden"></div>
+    <div id="tabKomentar" class="tab hidden"></div>
+    <div id="tabAnggota" class="tab hidden"></div>
+    <nav class="bottom">
+      <button data-tab="Chat" class="on">Chat</button>
+      <button data-tab="Jadwal">Dashboard</button>
+      <button data-tab="Komentar">Komentar</button>
+      <button data-tab="Anggota">Anggota</button>
+    </nav>
+  </section>
+
+  <!-- ROOM -->
+  <section id="room" class="screen hidden">
+    <header class="top"><button id="back" class="back" aria-label="Kembali">&lsaquo;</button><h2 id="roomTitle"></h2></header>
+    <div id="msgs"></div>
+    <div id="upbar" class="hidden"><div id="upfill"></div></div>
+    <footer class="composer">
+      <label class="attach" aria-label="Lampirkan file">+<input id="file" type="file" hidden></label>
+      <textarea id="txt" rows="1" placeholder="Tulis pesan..."></textarea>
+      <button id="send" class="primary">Kirim</button>
+    </footer>
+  </section>
+</div>
+<div id="toast" class="hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>

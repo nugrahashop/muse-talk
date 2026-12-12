@@ -1,0 +1,56 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#fff;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:16px}
+body{overscroll-behavior:none}
+.hidden{display:none!important}
+.muted{color:#666}.small{font-size:13px}.err{color:#c00;min-height:1em}
+input,textarea,button{font-size:16px;font-family:inherit}
+input,textarea{width:100%;border:1px solid #ccc;border-radius:12px;padding:12px;background:#fff;color:#111}
+button{border:1px solid #111;background:#fff;color:#111;border-radius:12px;padding:12px 16px;cursor:pointer}
+button.primary{background:#111;color:#fff}
+button:disabled{opacity:.5}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.login-box{max-width:440px;margin:0 auto;padding:24px 20px calc(24px + env(safe-area-inset-bottom));overflow:auto;width:100%}
+.login-box label{display:block;margin:14px 0 6px;font-weight:600}
+.login-box button{width:100%;margin-top:14px}
+.login-box details{margin-top:20px}.login-box summary{color:#333}
+.logo{width:72px;height:72px;border-radius:18px;display:block;margin:12px auto}
+h1{text-align:center;margin:8px 0}
+.login-box>p.muted{text-align:center}
+header.top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #eee;min-height:56px}
+header.top h2{margin:0;font-size:20px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.back{border:none;font-size:32px;line-height:1;padding:0 8px}
+.tab{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+nav.bottom{display:flex;border-top:1px solid #eee;padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom button{flex:1;border:none;border-radius:0;padding:14px 4px;color:#777;font-size:15px}
+nav.bottom button.on{color:#111;font-weight:700}
+.row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #f0f0f0}
+.row .av{width:44px;height:44px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;overflow:hidden}
+.row .av img{width:100%;height:100%;object-fit:cover}
+.row .mid{flex:1;min-width:0}
+.row .t{font-weight:600}
+.row .s{color:#666;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#bbb;flex:none}.dot.on{background:#1a9e47}
+.sec{padding:10px 16px 4px;font-size:13px;color:#888;text-transform:uppercase;letter-spacing:.04em}
+#msgs{flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
+.msg{max-width:82%;margin:6px 0;padding:10px 12px;border-radius:16px;background:#f2f2f2;white-space:pre-wrap;word-wrap:break-word}
+.msg.mine{margin-left:auto;background:#111;color:#fff}
+.msg .who{font-size:13px;font-weight:700;margin-bottom:2px}
+.msg .tm{font-size:11px;opacity:.6;margin-top:4px;text-align:right}
+.msg img,.msg video{max-width:100%;border-radius:10px;margin-top:6px;display:block}
+.msg a{color:inherit}
+.file{display:inline-block;margin-top:6px;padding:8px 10px;border:1px solid currentColor;border-radius:10px;text-decoration:none}
+.composer{display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #eee;background:#fff}
+.composer textarea{resize:none;max-height:120px;padding:10px 12px}
+.composer .attach{border:1px solid #111;border-radius:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+#upbar{height:4px;background:#eee}#upfill{height:4px;width:0;background:#111}
+.card{border:1px solid #e5e5e5;border-radius:14px;margin:10px 12px;padding:12px}
+.card .h{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.badge{font-size:12px;border:1px solid #111;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.badge.ok{background:#111;color:#fff}
+.card .q{color:#444;margin:8px 0;white-space:pre-wrap}
+.card .d{background:#f5f5f5;border-radius:10px;padding:10px;white-space:pre-wrap}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.btns button{flex:1;padding:10px}
+.days{display:flex;gap:8px;padding:10px 12px;overflow:auto}
+.days button{padding:8px 12px;white-space:nowrap}.days button.on{background:#111;color:#fff}
+.empty{padding:40px 24px;text-align:center;color:#777}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:#111;color:#fff;padding:10px 16px;border-radius:12px;max-width:90%;z-index:9}
