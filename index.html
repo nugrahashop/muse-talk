@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="putih">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,57 +16,79 @@
 </head>
 <body>
 <div id="app">
-  <!-- LOGIN -->
+  <!-- MASUK -->
   <section id="login" class="screen hidden">
     <div class="login-box">
       <img src="icon-192.png" class="logo" alt="">
       <h1>Muse Talk</h1>
-      <p class="muted">Masuk pakai Kode Pasang dari pemilik server.</p>
-      <label>Kode Pasang</label>
-      <textarea id="inKode" rows="3" placeholder="MT1-..."></textarea>
-      <button id="btnKode" class="primary">Masuk</button>
+      <p class="muted center">Masuk pakai Kode Pasang dari pemilik server.</p>
+      <label for="inKode">Kode Pasang</label>
+      <textarea id="inKode" rows="3" placeholder="MT1-..." autocapitalize="off" spellcheck="false"></textarea>
+      <button id="btnKode" class="btn primary wide">Masuk</button>
       <details>
         <summary>Masuk manual (alamat server + kunci + token)</summary>
-        <label>Alamat server</label>
+        <label for="inUrl">Alamat server</label>
         <input id="inUrl" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off" autocapitalize="off">
-        <label>Kunci publik (anon / publishable)</label>
+        <label for="inKey">Kunci publik (anon / publishable)</label>
         <input id="inKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <label>Token</label>
+        <label for="inTok">Token</label>
         <input id="inTok" type="password" autocomplete="off">
-        <button id="btnManual">Masuk manual</button>
+        <button id="btnManual" class="btn wide">Masuk manual</button>
       </details>
       <p id="loginErr" class="err"></p>
-      <p class="muted small">Data masuk cuma disimpan di HP ini.</p>
+      <p class="muted small center">Data masuk cuma disimpan di HP ini.</p>
     </div>
   </section>
 
-  <!-- MAIN -->
+  <!-- UTAMA -->
   <section id="main" class="screen hidden">
-    <header class="top"><h2 id="topTitle">Chat</h2><span id="me" class="muted small"></span></header>
+    <div id="offline" class="offline hidden">Tidak ada koneksi · data dimuat lagi saat online</div>
+    <header class="big">
+      <div class="big-txt"><div id="hSub" class="h-sub"></div><div id="hTitle" class="h-title">Chat</div></div>
+      <div id="hRight" class="h-right"></div>
+    </header>
     <div id="tabChat" class="tab"></div>
-    <div id="tabJadwal" class="tab hidden"></div>
+    <div id="tabDash" class="tab hidden"></div>
     <div id="tabKomentar" class="tab hidden"></div>
     <div id="tabAnggota" class="tab hidden"></div>
-    <nav class="bottom">
-      <button data-tab="Chat" class="on">Chat</button>
-      <button data-tab="Jadwal">Dashboard</button>
-      <button data-tab="Komentar">Komentar</button>
-      <button data-tab="Anggota">Anggota</button>
-    </nav>
+    <div id="tabSet" class="tab hidden"></div>
+    <nav id="nav" class="pillnav"></nav>
   </section>
 
-  <!-- ROOM -->
+  <!-- RUANG CHAT -->
   <section id="room" class="screen hidden">
-    <header class="top"><button id="back" class="back" aria-label="Kembali">&lsaquo;</button><h2 id="roomTitle"></h2></header>
+    <header class="rhead">
+      <button id="back" class="back" aria-label="Kembali">&lsaquo;</button>
+      <div id="rAv" class="av av40"></div>
+      <div class="rmid"><div id="roomTitle" class="r-title"></div><div id="roomSub" class="r-sub"></div></div>
+      <button id="btnGal" class="ibtn" aria-label="Galeri"></button>
+      <button id="btnCari" class="ibtn" aria-label="Cari"></button>
+    </header>
+    <div id="rSearch" class="rsearch hidden"><input id="rq" type="search" placeholder="Cari di ruang ini…" autocomplete="off" enterkeyhint="search"><button id="rqX" class="txtbtn">Tutup</button></div>
+    <div id="rOff" class="offline hidden">Tidak ada koneksi</div>
+    <div id="pinBar" class="pinbar hidden"></div>
     <div id="msgs"></div>
+    <button id="downBtn" class="downbtn hidden"></button>
     <div id="upbar" class="hidden"><div id="upfill"></div></div>
+    <div id="chips" class="qchips"></div>
+    <div id="mention" class="mention hidden"></div>
+    <div id="replyBar" class="replybar hidden"></div>
     <footer class="composer">
-      <label class="attach" aria-label="Lampirkan file">+<input id="file" type="file" hidden></label>
-      <textarea id="txt" rows="1" placeholder="Tulis pesan..."></textarea>
-      <button id="send" class="primary">Kirim</button>
+      <label class="plus" aria-label="Lampirkan file">+<input id="file" type="file" hidden></label>
+      <textarea id="txt" rows="1" placeholder="Ketik pesan… (@ untuk tag)"></textarea>
+      <button id="send" class="sendbtn" aria-label="Kirim">&#10148;</button>
     </footer>
   </section>
+
+  <!-- HALAMAN (Galeri, Cari, Profil, sub-Pengaturan) -->
+  <section id="page" class="screen hidden">
+    <div class="page-top"><button id="pBack" class="txtbtn back-l">&lsaquo; Kembali</button></div>
+    <div id="pBody" class="tab"></div>
+  </section>
 </div>
+<div id="sheetWrap" class="sheet-wrap hidden"><div id="sheet" class="sheet"></div></div>
+<div id="dlgWrap" class="dlg-wrap hidden"><div id="dlg" class="dlg"></div></div>
+<div id="viewer" class="viewer hidden"></div>
 <div id="toast" class="hidden"></div>
 <script src="app.js"></script>
 </body>
